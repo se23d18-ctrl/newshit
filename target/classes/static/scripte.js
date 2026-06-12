@@ -1,4 +1,6 @@
-const API = location.port === "5050" ? "/api" : "http://localhost:5050/api";
+const API = location.port === "5050"
+    ? "/api"
+    : `${location.protocol === "file:" ? "http:" : location.protocol}//${location.hostname || "localhost"}:5050/api`;
 const MONGOLIA_CENTER = [46.8625, 103.8467];
 const state = {
     token: localStorage.getItem("rcm_token"),
@@ -45,6 +47,8 @@ document.addEventListener("DOMContentLoaded", () => {
     initTheme();
     initMap();
     bindEvents();
+    window.addEventListener("resize", resizeMap);
+    window.addEventListener("orientationchange", resizeMap);
     updateAuthUi();
     refreshPublicData();
     if (state.token) {
