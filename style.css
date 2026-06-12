@@ -1,0 +1,364 @@
+:root {
+    color-scheme: light;
+    --bg: #eef6ff;
+    --surface: #ffffff;
+    --surface-strong: #f8fbff;
+    --text: #122033;
+    --muted: #64748b;
+    --line: #d8e5f2;
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --danger: #dc2626;
+    --shadow: 0 18px 45px rgba(37, 99, 235, 0.12);
+}
+
+body.dark {
+    color-scheme: dark;
+    --bg: #07111f;
+    --surface: #0d1b2e;
+    --surface-strong: #12243a;
+    --text: #eaf2ff;
+    --muted: #9fb0c6;
+    --line: #20344f;
+    --primary: #60a5fa;
+    --primary-dark: #3b82f6;
+    --danger: #f87171;
+    --shadow: 0 18px 45px rgba(0, 0, 0, 0.25);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    border: 0;
+    border-radius: 8px;
+    padding: 0.78rem 1rem;
+    background: var(--primary);
+    color: white;
+    cursor: pointer;
+    font-weight: 700;
+    transition: transform 0.15s ease, background 0.15s ease, opacity 0.15s ease;
+}
+
+button:hover:not(:disabled) {
+    transform: translateY(-1px);
+    background: var(--primary-dark);
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+}
+
+button.ghost {
+    background: transparent;
+    color: var(--primary);
+    border: 1px solid var(--line);
+}
+
+button.danger {
+    background: var(--danger);
+}
+
+.icon-button {
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border-radius: 50%;
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem clamp(1rem, 3vw, 2rem);
+    border-bottom: 1px solid var(--line);
+    background: color-mix(in srgb, var(--surface) 86%, transparent);
+    backdrop-filter: blur(12px);
+    position: sticky;
+    top: 0;
+    z-index: 500;
+}
+
+.topbar h1,
+.panel h2 {
+    margin: 0;
+}
+
+.topbar h1 {
+    font-size: clamp(1.35rem, 3vw, 2.1rem);
+}
+
+.topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.eyebrow {
+    margin: 0 0 0.25rem;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 0;
+    font-size: 0.72rem;
+    font-weight: 800;
+}
+
+.app-shell {
+    display: grid;
+    grid-template-columns: minmax(250px, 340px) minmax(360px, 1fr) minmax(280px, 390px);
+    gap: 1rem;
+    padding: 1rem;
+}
+
+body.logged-in .app-shell {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+body.logged-in .map-stage {
+    width: 100%;
+}
+
+body.logged-in #map {
+    width: 100%;
+    height: calc(100vh - 145px);
+    min-height: 720px;
+}
+
+body.logged-in .side-stack {
+    grid-template-columns: repeat(4, minmax(220px, 1fr));
+}
+
+.panel {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 1rem;
+    box-shadow: var(--shadow);
+}
+
+.auth-panel {
+    align-self: start;
+}
+
+.tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.tab {
+    background: var(--surface-strong);
+    color: var(--muted);
+    border: 1px solid var(--line);
+}
+
+.tab.active {
+    background: var(--primary);
+    color: white;
+}
+
+.auth-form,
+.side-stack,
+.history {
+    display: grid;
+    gap: 0.85rem;
+}
+
+label {
+    display: grid;
+    gap: 0.35rem;
+    color: var(--muted);
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+input {
+    width: 100%;
+    border: 1px solid var(--line);
+    background: var(--surface-strong);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 0.78rem 0.85rem;
+    outline: none;
+}
+
+input:focus {
+    border-color: var(--primary);
+}
+
+.map-stage {
+    position: relative;
+    min-height: calc(100vh - 110px);
+}
+
+#map {
+    height: calc(100vh - 110px);
+    min-height: 560px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+.run-card {
+    position: absolute;
+    left: 1rem;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 450;
+}
+
+.run-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+}
+
+.metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.6rem;
+    margin-top: 0.75rem;
+}
+
+.metrics div,
+.cards article,
+.leaderboard li,
+.history-item {
+    background: var(--surface-strong);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 0.75rem;
+}
+
+.metrics span,
+.cards span {
+    display: block;
+    font-size: 1.25rem;
+    font-weight: 850;
+}
+
+small,
+.status,
+#profileEmail {
+    color: var(--muted);
+}
+
+.status {
+    margin: 0.75rem 0 0;
+    line-height: 1.45;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.6rem;
+    margin-top: 1rem;
+}
+
+.section-title,
+.search-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.7rem;
+}
+
+.leaderboard {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 0;
+    display: grid;
+    gap: 0.65rem;
+}
+
+.leaderboard li {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 0.75rem;
+    align-items: center;
+}
+
+.swatch {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.history-item {
+    color: var(--muted);
+    line-height: 1.45;
+}
+
+.history-item strong {
+    color: var(--text);
+}
+
+@media (max-width: 1180px) {
+    .app-shell {
+        grid-template-columns: 320px 1fr;
+    }
+
+    .side-stack {
+        grid-column: 1 / -1;
+        grid-template-columns: repeat(2, minmax(260px, 1fr));
+    }
+
+    body.logged-in .side-stack {
+        grid-template-columns: repeat(2, minmax(260px, 1fr));
+    }
+}
+
+@media (max-width: 760px) {
+    .topbar {
+        align-items: flex-start;
+    }
+
+    .app-shell,
+    .side-stack {
+        grid-template-columns: 1fr;
+    }
+
+    .app-shell {
+        padding: 0.75rem;
+    }
+
+    #map,
+    .map-stage {
+        min-height: 520px;
+        height: 520px;
+    }
+
+    .run-card {
+        left: 0.65rem;
+        right: 0.65rem;
+        bottom: 0.65rem;
+    }
+
+    .cards,
+    .metrics {
+        grid-template-columns: 1fr;
+    }
+}

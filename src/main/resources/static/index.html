@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Run & Claim Mongolia</title>
+    <link rel="preconnect" href="https://unpkg.com">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="topbar">
+        <div>
+            <p class="eyebrow">GPS territory game</p>
+            <h1>Run & Claim Mongolia</h1>
+        </div>
+        <div class="topbar-actions">
+            <button id="themeToggle" class="icon-button" title="Toggle theme">◐</button>
+            <button id="logoutButton" class="ghost hidden">Logout</button>
+        </div>
+    </header>
+
+    <main class="app-shell">
+        <section class="panel auth-panel" id="authPanel">
+            <div class="tabs">
+                <button class="tab active" data-auth-tab="login">Login</button>
+                <button class="tab" data-auth-tab="register">Register</button>
+            </div>
+
+            <form id="loginForm" class="auth-form">
+                <label>Username<input name="username" autocomplete="username" required></label>
+                <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+                <button type="submit">Login</button>
+            </form>
+
+            <form id="registerForm" class="auth-form hidden">
+                <label>Username<input name="username" autocomplete="username" required></label>
+                <label>Email<input name="email" type="email" autocomplete="email" required></label>
+                <label>Password<input name="password" type="password" autocomplete="new-password" required minlength="6"></label>
+                <button type="submit">Create account</button>
+            </form>
+            <p class="status" id="authStatus"></p>
+        </section>
+
+        <section class="map-stage">
+            <div id="map"></div>
+            <div class="run-card panel">
+                <div class="run-actions">
+                    <button id="startRunButton">Start Run</button>
+                    <button id="stopRunButton" class="danger" disabled>Finish Claim</button>
+                </div>
+                <div class="metrics">
+                    <div><span id="speedValue">0.0</span><small>km/h</small></div>
+                    <div><span id="distanceValue">0.00</span><small>km</small></div>
+                    <div><span id="durationValue">00:00</span><small>time</small></div>
+                </div>
+                <p id="gpsStatus" class="status">Map starts on Mongolia. Login, then start a run.</p>
+            </div>
+        </section>
+
+        <aside class="side-stack">
+            <section class="panel profile-panel hidden" id="profilePanel">
+                <p class="eyebrow">Profile</p>
+                <h2 id="profileName">Guest</h2>
+                <p id="profileEmail"></p>
+                <div class="cards">
+                    <article><span id="totalArea">0</span><small>m² owned</small></article>
+                    <article><span id="totalDistance">0</span><small>km run</small></article>
+                    <article><span id="completedRuns">0</span><small>runs</small></article>
+                </div>
+            </section>
+
+            <section class="panel">
+                <div class="section-title">
+                    <h2>Leaderboard</h2>
+                    <button id="refreshButton" class="ghost">Refresh</button>
+                </div>
+                <ol id="leaderboardList" class="leaderboard"></ol>
+            </section>
+
+            <section class="panel hidden" id="historyPanel">
+                <div class="section-title">
+                    <h2>Territory History</h2>
+                </div>
+                <div id="territoryHistory" class="history"></div>
+            </section>
+
+            <section class="panel">
+                <h2>Search Users</h2>
+                <div class="search-row">
+                    <input id="searchInput" placeholder="Username">
+                    <button id="searchButton" class="ghost">Search</button>
+                </div>
+                <div id="searchResults" class="history"></div>
+            </section>
+        </aside>
+    </main>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="scripte.js"></script>
+</body>
+</html>
